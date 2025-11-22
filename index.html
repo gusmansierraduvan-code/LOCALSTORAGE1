@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="CSS/styles.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      max-width: 450px;
+      width: 100%;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .login-container:hover {
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+      transform: translateY(-5px);
+    }
+
+    .login-header {
+      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="20" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="80" r="30" fill="rgba(255,255,255,0.03)"/></svg>');
+      opacity: 0.5;
+    }
+
+    .login-header h1 {
+      font-size: 32px;
+      margin: 0 0 15px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-header p {
+      margin: 0;
+      font-size: 15px;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.3px;
+    }
+
+    .login-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      animation: bounce 3s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .login-body {
+      padding: 45px;
+    }
+
+    .form-group-login {
+      margin-bottom: 22px;
+    }
+
+    .form-group-login label {
+      display: block;
+      font-weight: 700;
+      color: #1a3a52;
+      margin-bottom: 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group-login label i {
+      color: #2c5aa0;
+      margin-right: 6px;
+    }
+
+    .form-group-login input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #e8eef5;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      background: #f8fafc;
+    }
+
+    .form-group-login input::placeholder {
+      color: #a0aec0;
+    }
+
+    .form-group-login input:focus {
+      outline: none;
+      border-color: #2c5aa0;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(44, 90, 160, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-ingresar {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-ingresar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 58, 82, 0.4);
+    }
+
+    .btn-ingresar:active {
+      transform: translateY(0);
+    }
+
+    .btn-ingresar i {
+      font-size: 16px;
+    }
+
+    .login-footer {
+      text-align: center;
+      padding: 0;
+      border-top: 1px solid #e8eef5;
+      padding-top: 20px;
+    }
+
+    .login-footer p {
+      margin: 0;
+      color: #636b7a;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .login-footer a {
+      color: #2c5aa0;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .login-footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2c5aa0;
+      transition: width 0.3s ease;
+    }
+
+    .login-footer a:hover::after {
+      width: 100%;
+    }
+
+    .login-footer a:hover {
+      color: #1a3a52;
+    }
+
+    .error-message {
+      color: #f44336;
+      font-size: 13px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .login-header {
+        padding: 30px 15px;
+      }
+
+      .login-header h1 {
+        font-size: 22px;
+      }
+
+      .login-body {
+        padding: 25px;
+      }
+
+      .btn-ingresar {
+        padding: 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- Header -->
+    <div class="login-header">
+      <i class="fas fa-lock login-icon"></i>
+      <h1><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h1>
+      <p>Accede a tu gestor de tareas</p>
+    </div>
+
+    <!-- Body -->
+    <div class="login-body">
+      <form id="formLogin">
+        <!-- Campo Correo -->
+        <div class="form-group-login">
+          <label for="correo">
+            <i class="fas fa-envelope" style="color: #667eea; margin-right: 5px;"></i>Correo Electrónico
+          </label>
+          <input 
+            type="email" 
+            id="correo" 
+            placeholder="tu@email.com" 
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="form-group-login">
+          <label for="clave">
+            <i class="fas fa-key" style="color: #667eea; margin-right: 5px;"></i>Contraseña
+          </label>
+          <input 
+            type="password" 
+            id="clave" 
+            placeholder="Tu contraseña" 
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <!-- Botón Ingresar -->
+        <button type="button" onclick="iniciarSesion()" class="btn-ingresar">
+          <i class="fas fa-arrow-right"></i> Ingresar
+        </button>
+      </form>
+
+      <!-- Footer -->
+      <div class="login-footer">
+        <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="JS/App.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
