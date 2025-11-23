@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión</title>
+  <title>Iniciar Sesión - Gestor de Tareas</title>
+  
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="CSS/styles.css">
+  
   <style>
+    /* Estilos base del body */
     body {
       background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
       min-height: 100vh;
@@ -15,8 +18,10 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
+    /* Contenedor principal del login */
     .login-container {
       max-width: 450px;
       width: 100%;
@@ -32,6 +37,7 @@
       transform: translateY(-5px);
     }
 
+    /* Header del formulario */
     .login-header {
       background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
       color: white;
@@ -87,12 +93,14 @@
       50% { transform: translateY(-10px); }
     }
 
+    /* Cuerpo del formulario */
     .login-body {
       padding: 45px;
     }
 
     .form-group-login {
       margin-bottom: 22px;
+      position: relative;
     }
 
     .form-group-login label {
@@ -133,39 +141,49 @@
       transform: translateY(-2px);
     }
 
+    /* Botón de ingreso */
     .btn-ingresar {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
       color: white;
       border: none;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 16px;
       cursor: pointer;
       transition: all 0.3s ease;
-      margin-top: 20px;
+      margin-top: 25px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      box-shadow: 0 4px 15px rgba(26, 58, 82, 0.25);
     }
 
     .btn-ingresar:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(26, 58, 82, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(26, 58, 82, 0.4);
+      background: linear-gradient(135deg, #0f2840 0%, #1a4a7d 100%);
     }
 
     .btn-ingresar:active {
-      transform: translateY(0);
+      transform: translateY(-1px);
     }
 
     .btn-ingresar i {
       font-size: 16px;
     }
 
+    .btn-ingresar:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Footer del formulario */
     .login-footer {
       text-align: center;
       padding: 0;
@@ -207,17 +225,65 @@
       color: #1a3a52;
     }
 
-    .error-message {
-      color: #f44336;
-      font-size: 13px;
+    /* Mensajes de error personalizados */
+    .mensaje-error {
+      color: #e74c3c;
+      font-size: 12px;
       margin-top: 5px;
-      display: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      animation: slideIn 0.3s ease;
     }
 
-    .error-message.show {
-      display: block;
+    .check-exito {
+      position: absolute;
+      right: 15px;
+      top: 66% !important;
+      transform: translateY(-50%);
+      color: #27ae60;
+      font-size: 18px;
     }
 
+    /* Animación para mensajes */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Opción de recordar sesión */
+    .recordar-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      margin-bottom: -10px;
+    }
+
+    .recordar-container input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #2c5aa0;
+    }
+
+    .recordar-container label {
+      font-size: 13px;
+      color: #636b7a;
+      font-weight: 500;
+      cursor: pointer;
+      margin: 0;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    /* Responsive */
     @media (max-width: 480px) {
       .login-header {
         padding: 30px 15px;
@@ -225,6 +291,10 @@
 
       .login-header h1 {
         font-size: 22px;
+      }
+
+      .login-icon {
+        font-size: 36px;
       }
 
       .login-body {
@@ -238,6 +308,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="login-container">
     <!-- Header -->
@@ -249,15 +320,15 @@
 
     <!-- Body -->
     <div class="login-body">
-      <form id="formLogin">
+      <form id="formLogin" onsubmit="return false;">
         <!-- Campo Correo -->
         <div class="form-group-login">
-          <label for="correo">
-            <i class="fas fa-envelope" style="color: #667eea; margin-right: 5px;"></i>Correo Electrónico
+          <label for="correoLogin">
+            <i class="fas fa-envelope"></i> Correo Electrónico
           </label>
           <input 
             type="email" 
-            id="correo" 
+            id="correoLogin" 
             placeholder="tu@email.com" 
             required
             autocomplete="email"
@@ -266,20 +337,26 @@
 
         <!-- Campo Contraseña -->
         <div class="form-group-login">
-          <label for="clave">
-            <i class="fas fa-key" style="color: #667eea; margin-right: 5px;"></i>Contraseña
+          <label for="claveLogin">
+            <i class="fas fa-key"></i> Contraseña
           </label>
           <input 
             type="password" 
-            id="clave" 
+            id="claveLogin" 
             placeholder="Tu contraseña" 
             required
             autocomplete="current-password"
           >
         </div>
 
+        <!-- Recordar sesión (opcional) -->
+        <div class="recordar-container">
+          <input type="checkbox" id="recordarSesion">
+          <label for="recordarSesion">Recordar mi sesión</label>
+        </div>
+
         <!-- Botón Ingresar -->
-        <button type="button" onclick="iniciarSesion()" class="btn-ingresar">
+        <button type="button" onclick="iniciarSesion()" class="btn-ingresar" id="btnIngresar">
           <i class="fas fa-arrow-right"></i> Ingresar
         </button>
       </form>
@@ -291,8 +368,8 @@
     </div>
   </div>
 
+  <!-- Scripts -->
   <script src="JS/App.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -6,164 +6,131 @@
   <title>Mi Gestor de Tareas</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="CSS/styles.css">
+  
   <style>
-    .header-inicio {
-      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
-      color: white;
-      padding: 30px 0;
-      margin-bottom: 40px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    }
-    .header-inicio {
-      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
-      color: white;
-      padding: 35px 0;
-      margin-bottom: 40px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .header-inicio::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-    }
-
-    .header-inicio h1 {
-      font-size: 28px;
+    * {
       margin: 0;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    #mensajeBienvenida {
-      margin: 15px 0 0 0 !important;
-      font-size: 16px !important;
-      opacity: 1 !important;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #fff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+      min-height: 100vh;
+      padding-bottom: 30px;
     }
 
-    #mensajeBienvenida a {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 17px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.5);
-      transition: all 0.3s ease;
-      padding-bottom: 2px;
+    /* Header más compacto y moderno */
+    .header-inicio {
+      background: linear-gradient(135deg, #2c5aa0 0%, #1a3a52 100%);
+      color: white;
+      padding: 18px 0;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    #mensajeBienvenida a:hover {
-      border-bottom-color: rgba(255, 255, 255, 1);
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    .main-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     .header-content {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
+      gap: 15px;
     }
 
-    .btn-cerrar-sesion {
-      background: rgba(255, 255, 255, 0.2);
-      border: 2px solid white;
-      color: white;
-      padding: 8px 20px;
-      border-radius: 20px;
-      font-size: 13px;
+    .header-inicio h1 {
+      font-size: 22px;
+      margin: 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #mensajeBienvenida {
+      margin: 6px 0 0 0 !important;
+      font-size: 13px !important;
+      opacity: 0.95 !important;
       font-weight: 600;
-      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
     }
 
-    .btn-cerrar-sesion:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: translateY(-2px);
+    #mensajeBienvenida a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.3s ease;
+      padding-bottom: 1px;
     }
+
+    #mensajeBienvenida a:hover {
+      border-bottom-color: white;
+    }
+
     .btn-cerrar-sesion {
       background: rgba(255, 255, 255, 0.15);
       border: 2px solid rgba(255, 255, 255, 0.6);
       color: white;
-      padding: 10px 24px;
-      border-radius: 25px;
-      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 12px;
       font-weight: 700;
       transition: all 0.3s ease;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-cerrar-sesion:hover {
       background: rgba(255, 255, 255, 0.25);
       border-color: white;
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     }
 
-    .main-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
+    /* Formulario para agregar tarea */
     .form-tarea-container {
       background: white;
-      padding: 30px;
+      padding: 25px;
       border-radius: 12px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-      margin-bottom: 40px;
-    }
-
-    .form-tarea-container h3 {
-      color: #333;
-      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .form-tarea-container {
-      background: white;
-      padding: 35px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      margin-bottom: 40px;
-      border-left: 5px solid #2c5aa0;
+      border-left: 4px solid #2c5aa0;
       transition: all 0.3s ease;
     }
 
     .form-tarea-container:hover {
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
     }
 
     .form-tarea-container h3 {
       color: #1a3a52;
       font-weight: 700;
-      margin-bottom: 25px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 18px;
+      gap: 10px;
+      font-size: 17px;
     }
 
     .form-tarea-container h3 i {
       color: #2c5aa0;
+      font-size: 20px;
     }
 
     .input-group-tarea {
@@ -173,24 +140,10 @@
 
     .input-group-tarea input {
       flex: 1;
-      padding: 12px 15px;
-      border: 2px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 15px;
-      transition: border-color 0.3s ease;
-    }
-
-    .input-group-tarea input:focus {
-      outline: none;
-      border-color: #2c5aa0;
-      box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.15);
-    }
-    .input-group-tarea input {
-      flex: 1;
-      padding: 14px 18px;
+      padding: 12px 16px;
       border: 2px solid #e8eef5;
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 14px;
       transition: all 0.3s ease;
       background: #f8fafc;
     }
@@ -203,212 +156,292 @@
       outline: none;
       border-color: #2c5aa0;
       background: white;
-      box-shadow: 0 0 0 4px rgba(44, 90, 160, 0.1);
+      box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
     }
 
     .btn-agregar {
-      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+      background: linear-gradient(135deg, #2c5aa0 0%, #1a3a52 100%);
       border: none;
       color: white;
-      padding: 12px 30px;
+      padding: 12px 24px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.3s ease;
       white-space: nowrap;
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(44, 90, 160, 0.3);
     }
 
     .btn-agregar:hover {
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(26, 58, 82, 0.4);
-    }
-    .btn-agregar {
-      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
-      border: none;
-      color: white;
-      padding: 14px 32px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(26, 58, 82, 0.25);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(44, 90, 160, 0.4);
+      background: linear-gradient(135deg, #1a3a52 0%, #0f2840 100%);
     }
 
-    .btn-agregar:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(26, 58, 82, 0.35);
-      background: linear-gradient(135deg, #0f2840 0%, #1a4a7d 100%);
-    }
-
-    .btn-agregar:active {
-      transform: translateY(-1px);
-    }
-
+    /* Contenedor de tareas con búsqueda integrada */
     .tareas-container {
       background: white;
-      padding: 30px;
+      padding: 25px;
       border-radius: 12px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .tareas-title {
-      color: #333;
-      font-weight: 700;
-      margin-bottom: 25px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 22px;
-    }
-    .tareas-container {
-      background: white;
-      padding: 35px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      border-left: 5px solid #2c5aa0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #2c5aa0;
       transition: all 0.3s ease;
     }
 
     .tareas-container:hover {
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Header de tareas con búsqueda integrada */
+    .tareas-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
     .tareas-title {
       color: #1a3a52;
       font-weight: 700;
-      margin-bottom: 25px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 18px;
+      gap: 10px;
+      font-size: 17px;
+      margin: 0;
     }
 
     .tareas-title i {
       color: #2c5aa0;
+      font-size: 20px;
     }
 
+    /* Barra de búsqueda integrada */
+    .busqueda-integrada {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      max-width: 450px;
+    }
+
+    .busqueda-input-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    #buscarTarea {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 2px solid #e8eef5;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+
+    #buscarTarea::placeholder {
+      color: #a0aec0;
+      font-size: 13px;
+    }
+
+    #buscarTarea:focus {
+      outline: none;
+      border-color: #2c5aa0;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a0aec0;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .btn-limpiar-busqueda {
+      background: #f1f5f9;
+      border: 2px solid #e8eef5;
+      color: #64748b;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .btn-limpiar-busqueda:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Contador de resultados */
+    .contador-resultados {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      border-left: 3px solid #2c5aa0;
+      border-radius: 6px;
+      color: #1a3a52;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contador-resultados.show {
+      display: flex;
+    }
+
+    .contador-resultados i {
+      color: #2c5aa0;
+    }
+
+    /* Divisor visual */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e8eef5, transparent);
+      margin: 18px 0;
+    }
+
+    /* Lista vacía mejorada */
     .lista-vacia {
       text-align: center;
-      padding: 40px 20px;
-      color: #999;
+      color: #94a3b8;
     }
 
     .lista-vacia i {
-      font-size: 50px;
-      margin-bottom: 15px;
-      color: #ddd;
+      font-size: 60px;
+      margin-bottom: 18px;
+      color: #cbd5e1;
       display: block;
     }
 
-    .tarea-item {
-      background: white;
-      border: 2px solid #f0f0f0;
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.3s ease;
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
     }
 
-    .tarea-item:hover {
-      border-color: #2c5aa0;
-      box-shadow: 0 5px 15px rgba(44, 90, 160, 0.1);
-    }
-
-    .tarea-texto {
-      flex: 1;
+    .lista-vacia p {
       font-size: 15px;
-      color: #333;
       font-weight: 500;
+      margin: 0 0 8px 0;
+      color: #64748b;
     }
+
+    .lista-vacia small {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* Tareas con diseño mejorado */
     .tarea-item {
-      background: #f8fafc;
-      border: 2px solid #e8eef5;
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid #e8eef5;
+      border-left: 3px solid #2c5aa0;
       border-radius: 8px;
-      padding: 18px;
-      margin-bottom: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tarea-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #2c5aa0, #1a3a52);
+      transition: width 0.3s ease;
     }
 
     .tarea-item:hover {
-      border-color: #2c5aa0;
+      border-left-color: #1a3a52;
       background: white;
-      box-shadow: 0 6px 20px rgba(44, 90, 160, 0.12);
-      transform: translateX(5px);
+      box-shadow: 0 4px 15px rgba(44, 90, 160, 0.15);
+      transform: translateX(4px);
+    }
+
+    .tarea-item.highlight {
+      animation: highlightPulse 0.8s ease;
+      border-left-color: #fbbf24;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .tarea-contenido {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .tarea-icono {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2c5aa0;
+      font-size: 14px;
+      flex-shrink: 0;
     }
 
     .tarea-texto {
       flex: 1;
-      font-size: 15px;
+      font-size: 14px;
       color: #2d3748;
       font-weight: 500;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      word-break: break-word;
     }
 
     .tarea-acciones {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
+    /* Botones rediseñados */
     .btn-accion {
-      padding: 8px 12px;
+      padding: 7px 14px;
       border: none;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .btn-editar {
-      background: #e3f2fd;
-      color: #1565c0;
-    }
-
-    .btn-editar:hover {
-      background: #1565c0;
-      color: white;
-      transform: translateY(-2px);
-    }
-
-    .btn-eliminar {
-      background: #ffebee;
-      color: #c62828;
-    }
-
-    .btn-eliminar:hover {
-      background: #c62828;
-      color: white;
-      transform: translateY(-2px);
-    }
-    .btn-accion {
-      padding: 9px 14px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -417,28 +450,34 @@
       letter-spacing: 0.3px;
     }
 
+    .btn-accion i {
+      font-size: 12px;
+    margin-top: auto;
+    margin-bottom: auto;
+    }
+
     .btn-editar {
-      background: #dbeafe;
-      color: #1565c0;
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      color: white;
+      box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
     }
 
     .btn-editar:hover {
-      background: #1565c0;
-      color: white;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
     }
 
     .btn-eliminar {
-      background: #fee2e2;
-      color: #dc2626;
+      background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+      color: white;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
     }
 
     .btn-eliminar:hover {
-      background: #dc2626;
-      color: white;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
     }
 
     /* Modal mejorado */
@@ -451,16 +490,13 @@
       width: 100%;
       height: 100%;
       background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
       animation: fadeIn 0.3s ease;
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal.show {
@@ -471,18 +507,19 @@
 
     .modal-content {
       background-color: white;
-      padding: 30px;
+      padding: 28px;
       border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       width: 90%;
-      max-width: 500px;
+      max-width: 480px;
       animation: slideIn 0.3s ease;
       position: relative;
+      border-left: 4px solid #2c5aa0;
     }
 
     @keyframes slideIn {
       from {
-        transform: translateY(-50px);
+        transform: translateY(-30px);
         opacity: 0;
       }
       to {
@@ -493,61 +530,108 @@
 
     .close {
       position: absolute;
-      right: 15px;
-      top: 15px;
-      font-size: 28px;
+      right: 12px;
+      top: 12px;
+      font-size: 24px;
       font-weight: bold;
-      color: #999;
+      color: #94a3b8;
       cursor: pointer;
-      transition: color 0.3s ease;
+      transition: all 0.3s ease;
       background: none;
       border: none;
       padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
     }
 
     .close:hover {
-      color: #000;
+      color: #ef4444;
+      background: #fee2e2;
+      transform: rotate(90deg);
     }
 
     .modal-content h3 {
-      margin-top: 20px;
-      margin-bottom: 20px;
-      color: #333;
+      margin: 0 0 22px 0;
+      color: #1a3a52;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .modal-content h3 i {
+      color: #2c5aa0;
     }
 
     .modal-content input {
       width: 100%;
-      padding: 12px 15px;
+      padding: 12px 16px;
       margin-bottom: 20px;
-      border: 2px solid #e0e0e0;
+      border: 2px solid #e8eef5;
       border-radius: 8px;
-      font-size: 15px;
-      transition: border-color 0.3s ease;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #f8fafc;
     }
 
     .modal-content input:focus {
       outline: none;
       border-color: #2c5aa0;
-      box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.15);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
     }
 
     .modal-content button {
       width: 100%;
-      padding: 12px;
-      background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+      padding: 13px;
+      background: linear-gradient(135deg, #2c5aa0 0%, #1a3a52 100%);
       color: white;
       border: none;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(44, 90, 160, 0.3);
     }
 
     .modal-content button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(26, 58, 82, 0.4);
+      box-shadow: 0 6px 18px rgba(44, 90, 160, 0.4);
     }
 
+    /* Mensaje de error */
+    .mensaje-error-tarea {
+      color: #ef4444;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      padding: 8px 12px;
+      background: #fee2e2;
+      border-left: 3px solid #ef4444;
+      border-radius: 6px;
+    }
+
+    .mensaje-error-tarea.show {
+      display: flex;
+      animation: slideIn 0.3s ease;
+    }
+
+    /* Responsive */
     @media (max-width: 768px) {
       .header-content {
         flex-direction: column;
@@ -563,10 +647,30 @@
         justify-content: center;
       }
 
+      .tareas-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .busqueda-integrada {
+        max-width: 100%;
+        flex-direction: column;
+      }
+
+      .btn-limpiar-busqueda {
+        width: 100%;
+        justify-content: center;
+      }
+
       .tarea-item {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .tarea-contenido {
+        margin-bottom: 8px;
       }
 
       .tarea-acciones {
@@ -578,17 +682,32 @@
         justify-content: center;
       }
     }
+
+    @media (max-width: 480px) {
+      .header-inicio h1 {
+        font-size: 18px;
+      }
+
+      #mensajeBienvenida {
+        font-size: 12px !important;
+      }
+
+      .form-tarea-container,
+      .tareas-container {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 
 <body onload="mostrarBienvenida()">
-  <!-- Header -->
+  <!-- Header compacto -->
   <div class="header-inicio">
     <div class="main-container">
       <div class="header-content">
         <div>
           <h1><i class="fas fa-tasks"></i> Mi Gestor de Tareas</h1>
-          <p id="mensajeBienvenida"><i class="fas fa-star"></i></p>
+          <p id="mensajeBienvenida"><i class="fas fa-user-circle"></i></p>
         </div>
         <button class="btn-cerrar-sesion" onclick="cerrarSesion()">
           <i class="fas fa-sign-out-alt"></i> Cerrar sesión
@@ -602,7 +721,7 @@
     <!-- Formulario para agregar tarea -->
     <div class="form-tarea-container">
       <h3><i class="fas fa-plus-circle"></i> Agregar Nueva Tarea</h3>
-      <form action="" onsubmit="guardarTarea(event)">
+      <form onsubmit="guardarTarea(event)">
         <div class="input-group-tarea">
           <input 
             type="text" 
@@ -610,22 +729,58 @@
             placeholder="Escribe una nueva tarea..." 
             required
             autocomplete="off"
+            maxlength="200"
           >
           <button type="submit" class="btn-agregar">
             <i class="fas fa-check"></i> Agregar
           </button>
         </div>
+        <div class="mensaje-error-tarea" id="errorNuevaTarea">
+          <i class="fas fa-exclamation-circle"></i>
+          <span></span>
+        </div>
       </form>
     </div>
 
-    <!-- Lista de tareas -->
+    <!-- Lista de tareas con búsqueda integrada -->
     <div class="tareas-container">
-      <h3 class="tareas-title">
-        <i class="fas fa-list-check"></i> Mis Tareas
-      </h3>
+      <!-- Header con búsqueda -->
+      <div class="tareas-header">
+        <h3 class="tareas-title">
+          <i class="fas fa-list-check"></i> Mis Tareas
+        </h3>
+        
+        <!-- Búsqueda integrada -->
+        <div class="busqueda-integrada">
+          <div class="busqueda-input-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input 
+              type="text" 
+              id="buscarTarea" 
+              placeholder="Buscar tarea..." 
+              autocomplete="off"
+            >
+          </div>
+          <button class="btn-limpiar-busqueda" onclick="limpiarBusqueda()">
+            <i class="fas fa-times"></i> Limpiar
+          </button>
+        </div>
+      </div>
+
+      <!-- Contador de resultados -->
+      <div class="contador-resultados" id="contadorResultados">
+        <i class="fas fa-filter"></i>
+        <span id="textoContador"></span>
+      </div>
+
+      <!-- Divisor -->
+      <div class="divider"></div>
+
+      <!-- Lista de tareas -->
       <div id="listaTareas" class="lista-vacia">
-        <i class="fas fa-inbox"></i>
-        <p>No tienes tareas aún. ¡Crea una para comenzar!</p>
+        <i class="fas fa-clipboard-list"></i>
+        <p>¡Tu lista está vacía!</p>
+        <small>Agrega tu primera tarea para comenzar</small>
       </div>
     </div>
   </div>
@@ -635,13 +790,20 @@
     <div class="modal-content">
       <button class="close" onclick="cerrarModal()">&times;</button>
       <h3><i class="fas fa-edit"></i> Editar Tarea</h3>
-      <input type="text" id="tareaEditada" placeholder="Edita tu tarea..." autocomplete="off">
-      <button onclick="guardarEdicion()"><i class="fas fa-save"></i> Guardar Cambios</button>
+      <input 
+        type="text" 
+        id="tareaEditada" 
+        placeholder="Edita tu tarea..." 
+        autocomplete="off"
+        maxlength="200"
+      >
+      <button onclick="guardarEdicion()">
+        <i class="fas fa-save"></i> Guardar Cambios
+      </button>
     </div>
   </div>
 
   <script src="JS/App.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
